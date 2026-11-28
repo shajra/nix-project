@@ -10,9 +10,9 @@
  ;; run-type must be "executable"
  (run-target-short     . "org2gfm")
  ;; run-target-long will always prefix "bin/"
- (nix-latest           . "2.35.4")
- (nix-stable           . "2.34.9")
- (nixos-latest         . "26.05")
+ (nix-latest           . "2.36.0")
+ (nix-stable           . "2.35.6")
+ (nixos-latest         . "26.11")
  (platforms            . "\n\
 - Linux on x86-64 machines\n\
 - macOS on x86-64 machines\n\

@@ -1,8 +1,16 @@
+# DESIGN: The module is currently anemic
+#
+# It used to make more sense when there was system-level logic to chose a
+# Nixpkgs variant.  This used to be the case when there was a "-darwin" release.
+#
+# A more direct way to accomplish the same task is to consume nix-project
+# dependencies directly from flake inputs.  That involves a touch of
+# boilerplate, which is perhaps a small justification for keeping this module
+# around.
+
 { lib, ... }:
 
 let
-
-  isDarwin = s: builtins.any (x: x == s) lib.platforms.darwin;
 
   lookupOpt =
     { inputs', ... }:
@@ -17,7 +25,6 @@ in
   config = {
     perSystem =
       {
-        config,
         system,
         inputs',
         ...
@@ -29,13 +36,8 @@ in
         config._module.args.nixpkgs = lib.mkDefault {
           master = lookupOpt args "master";
           unstable = lookupOpt args "unstable";
-          stable-darwin = lookupOpt args "stable-darwin";
-          stable-linux = lookupOpt args "stable-linux";
-          stable =
-            if (isDarwin system) then
-              config._module.args.nixpkgs.stable-darwin
-            else
-              config._module.args.nixpkgs.stable-linux;
+          previous = lookupOpt args "previous";
+          stable = lookupOpt args "stable";
         };
       };
   };
