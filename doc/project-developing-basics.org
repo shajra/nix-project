@@ -201,7 +201,6 @@ Take the Survey
 NixOS - Reproducible, Declarative, Reliable
 …
 #+end_example
-
 ** Additional caching of Nix evaluations
 
 Evaluating Nix expressions can be slow, even with the improvements of Nix

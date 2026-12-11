@@ -182,7 +182,6 @@ nix --experimental-features nix-command search --file . '' ^ | ansifilter
 
 …
 #+end_example
-
 If you have disabled the =nix-command= feature, and typing out ~nix
 --extra-experimental-features nix-command~ is too verbose for your tastes,
 consider setting an alias in your shell such as the following:
@@ -246,7 +245,6 @@ nix --experimental-features \
     "pname": "org2gfm",
 …
 #+end_example
-
 Additional data includes the package's name (from the “pname” field), a version
 string, and a textual description of the package.
 
@@ -306,7 +304,7 @@ nix-build --attr <<get("package-attr-long")>> .
 #+end_src
 
 #+RESULTS: nix-build
-: /nix/store/jsj1x7qm2sjbw75fm3wwqqi0zzvcagsn-org2gfm
+: /nix/store/prmynxjqvqqdyw8g6v4mpvs3gc3dyz5x-org2gfm
 
 If we omit the path to a Nix file, =nix-build= will try to build =default.nix=
 in the current directory. If we omit the =--attr= option and argument,
@@ -329,7 +327,7 @@ readlink result*
 #+end_src
 
 #+RESULTS: nix-build-link
-: /nix/store/jsj1x7qm2sjbw75fm3wwqqi0zzvcagsn-org2gfm
+: /nix/store/prmynxjqvqqdyw8g6v4mpvs3gc3dyz5x-org2gfm
 
 Following these symlinks, we can see the files the project provides:
 

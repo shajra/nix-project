@@ -152,7 +152,7 @@ Every `flake.nix` file must conform to a standard structure of an attribute set 
 
   inputs = {
     devshell.url = "github:numtide/devshell";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nix-project.url = "github:shajra/nix-project";
     treefmt-nix.url = "github:numtide/treefmt-nix";
   };
